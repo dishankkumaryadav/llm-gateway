@@ -124,3 +124,5 @@ Prometheus-formatted metrics are exposed at `http://localhost:8080/actuator/prom
 - Implementing infrastructure-level concerns (auth, rate limiting, caching, observability) around an LLM rather than just prompting one.
 - Designing an API-compatible layer (OpenAI request/response shape) so the gateway is a drop-in replacement for existing tooling.
 - Asynchronous, non-blocking audit logging that doesn't add latency to the request path.
+
+![img.png](img.png)
