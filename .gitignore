@@ -1,24 +1,8 @@
-﻿# Compiled files
-target/
+﻿target/
 *.class
 *.jar
-
-# IDE
 .idea/
 *.iml
 .vscode/
-.settings/
-.classpath
-.project
-
-# OS
 .DS_Store
-Thumbs.db
-
-# Logs
 *.log
-logs/
-
-# Environment
-.env
-application-local.yml
