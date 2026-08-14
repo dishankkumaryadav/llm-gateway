@@ -1,0 +1,99 @@
+spring:
+  application:
+    name: llm-gateway
+
+  # Redis Configuration
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 20
+          max-idle: 10
+          min-idle: 5
+          max-wait: 2000ms
+
+  # PostgreSQL Configuration
+  datasource:
+    url: jdbc:postgresql://localhost:5432/llmgateway
+    username: llmgateway
+    password: llmgateway
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+
+  # JPA Configuration
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: false
+    show-sql: false
+
+# Ollama Configuration
+ollama:
+  base-url: http://localhost:11434
+  default-model: llama3.2:3b
+
+# Server Configuration
+server:
+  port: 8080
+  netty:
+    connection-timeout: 60000
+
+# Actuator & Metrics
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus,info
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+    tags:
+      application: llm-gateway
+
+# Logging Configuration
+logging:
+  level:
+    com.llmgateway: DEBUG
+    org.springframework.web.reactive: INFO
+    org.springframework.data.redis: INFO
+    org.hibernate.SQL: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+
+
+# Actuator Configuration
+  management:
+    endpoints:
+      web:
+        exposure:
+          include: health,metrics,prometheus,info
+    metrics:
+      export:
+        prometheus:
+          enabled: true
+      tags:
+        application: llm-gateway
+    endpoint:
+      health:
+        show-details: always
+
+  web:
+    resources:
+      static-locations: classpath:/static/
+      add-mappings: true
+      cache:
+        period: 0
+
+  webflux:
+    static-path-pattern: /**
